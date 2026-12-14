@@ -1,0 +1,169 @@
+<title>Entrades set–des 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column for a board meeting — key figures, the per-event table with occupancy bars, then the points to decide. */
+:root {
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --fg: #16202a;
+  --muted: #5a6672;
+  --line: #dde2e7;
+  --accent: #0f5e6e;
+  --track: #e6ebef;
+  --good: #1d7a46;
+  --warn: #b2541a;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171c; --surface: #182128; --fg: #e4e9ed; --muted: #97a3ad; --line: #2a353e;
+    --accent: #5fb7c6; --track: #24303a; --good: #5cc48a; --warn: #f0965a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171c; --surface: #182128; --fg: #e4e9ed; --muted: #97a3ad; --line: #2a353e;
+  --accent: #5fb7c6; --track: #24303a; --good: #5cc48a; --warn: #f0965a; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--font-body); }
+.wrap {
+  max-width: 920px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 56px;
+  display: grid; gap: 36px;
+}
+header { display: grid; gap: 6px; }
+.eyebrow { font: 500 12px/1 var(--font-data); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 700 clamp(28px, 4vw, 38px)/1.1 var(--font-display); margin: 0; text-wrap: balance; }
+h2 { font: 600 20px/1.2 var(--font-display); margin: 0 0 12px; letter-spacing: .01em; }
+.lead { margin: 6px 0 0; max-width: 65ch; font-size: 16px; }
+.muted { color: var(--muted); }
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.kpi { background: var(--surface); padding: 16px 18px; display: grid; gap: 4px; align-content: start; }
+.kpi .lbl { font: 500 11px/1.3 var(--font-data); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.kpi .val { font: 700 28px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.kpi .sub { font-size: 13px; color: var(--muted); }
+@media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 14px; }
+th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font: 500 11px/1.3 var(--font-data); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+th:first-child, td:first-child { text-align: left; }
+td.num, tfoot td { font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 13px; }
+tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+tfoot td { font-weight: 500; border-bottom: 0; }
+.ev { font-weight: 600; }
+.ev small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.occ { display: grid; grid-template-columns: 110px 52px; gap: 10px; align-items: center; justify-content: end; }
+.bar { height: 8px; background: var(--track); border-radius: 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--good); }
+.bar.low i { background: var(--warn); }
+.pct { font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 13px; text-align: right; }
+.pct.low { color: var(--warn); font-weight: 500; }
+.note { font-size: 13px; color: var(--muted); margin: 10px 0 0; max-width: 75ch; }
+
+.findings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.finding { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; display: grid; gap: 8px; align-content: start; }
+.finding h3 { margin: 0; font: 600 16px/1.3 var(--font-display); }
+.finding p { margin: 0; }
+.tag { justify-self: start; font: 500 11px/1 var(--font-data); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border-radius: 3px; border: 1px solid currentColor; }
+.tag.good { color: var(--good); }
+.tag.warn { color: var(--warn); }
+@media (max-width: 720px) { .findings { grid-template-columns: minmax(0, 1fr); } }
+
+ol.decide { margin: 0; padding-left: 22px; display: grid; gap: 10px; max-width: 70ch; }
+ol.decide li::marker { font-family: var(--font-data); color: var(--accent); }
+ul.caveats { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; color: var(--muted); max-width: 75ch; }
+footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; font-family: var(--font-data); }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Reunió de direcció · dilluns 21/12/2026</span>
+    <h1>Resultats d'entrades, setembre–desembre 2026</h1>
+    <p class="lead">Sis esdeveniments, 20.550 entrades venudes d'un aforament de 27.500 (74,7%). Els tres esdeveniments petits s'han omplert gairebé del tot; els tres grans s'han quedat entre el 60% i el 65% i concentren el 95% dels seients buits.</p>
+  </header>
+
+  <section class="kpis" aria-label="Xifres clau">
+    <div class="kpi"><span class="lbl">Ocupació global</span><span class="val">74,7%</span><span class="sub">20.550 / 27.500 seients</span></div>
+    <div class="kpi"><span class="lbl">Ingressos estimats</span><span class="val">741.920 €</span><span class="sub">Preu mitjà ponderat 36,10 €</span></div>
+    <div class="kpi"><span class="lbl">Inversió publicitària</span><span class="val">38.000 €</span><span class="sub">19,5 € d'ingrés per € invertit</span></div>
+    <div class="kpi"><span class="lbl">Seients buits</span><span class="val">6.950</span><span class="sub">≈ 296.080 € al preu mitjà de cada acte</span></div>
+  </section>
+
+  <section>
+    <h2>Resultat per esdeveniment</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Esdeveniment</th><th>Ocupació</th><th>Venudes / aforament</th><th>Preu mitjà</th><th>Ingressos est.</th><th>Publicitat</th><th>€ ingrés / € pub.</th><th>Pub. per entrada</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="ev">Final Copa Pàdel<small>14/09 · Barcelona</small></td><td><div class="occ"><div class="bar"><i style="width:98%"></i></div><span class="pct">98,0%</span></div></td><td class="num">3.920 / 4.000</td><td class="num">38 €</td><td class="num">148.960 €</td><td class="num">6.000 €</td><td class="num">24,8</td><td class="num">1,53 €</td></tr>
+          <tr><td class="ev">Gala Bàsquet<small>03/10 · Madrid</small></td><td><div class="occ"><div class="bar low"><i style="width:63.1%"></i></div><span class="pct low">63,1%</span></div></td><td class="num">4.100 / 6.500</td><td class="num">45 €</td><td class="num">184.500 €</td><td class="num">9.000 €</td><td class="num">20,5</td><td class="num">2,20 €</td></tr>
+          <tr><td class="ev">Torneig Futbol Base<small>18/10 · Girona</small></td><td><div class="occ"><div class="bar"><i style="width:95.2%"></i></div><span class="pct">95,2%</span></div></td><td class="num">2.380 / 2.500</td><td class="num">12 €</td><td class="num">28.560 €</td><td class="num">1.500 €</td><td class="num">19,0</td><td class="num">0,63 €</td></tr>
+          <tr><td class="ev">Concert Mitja Part<small>01/11 · València</small></td><td><div class="occ"><div class="bar low"><i style="width:65%"></i></div><span class="pct low">65,0%</span></div></td><td class="num">5.200 / 8.000</td><td class="num">52 €</td><td class="num">270.400 €</td><td class="num">15.000 €</td><td class="num">18,0</td><td class="num">2,88 €</td></tr>
+          <tr><td class="ev">Exhibició Esports Urbans<small>22/11 · Barcelona</small></td><td><div class="occ"><div class="bar"><i style="width:95%"></i></div><span class="pct">95,0%</span></div></td><td class="num">2.850 / 3.000</td><td class="num">20 €</td><td class="num">57.000 €</td><td class="num">2.500 €</td><td class="num">22,8</td><td class="num">0,88 €</td></tr>
+          <tr><td class="ev">Clàssic Handbol<small>06/12 · Granollers</small></td><td><div class="occ"><div class="bar low"><i style="width:60%"></i></div><span class="pct low">60,0%</span></div></td><td class="num">2.100 / 3.500</td><td class="num">25 €</td><td class="num">52.500 €</td><td class="num">4.000 €</td><td class="num">13,1</td><td class="num">1,90 €</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td>Total</td><td><div class="occ"><div class="bar"><i style="width:74.7%"></i></div><span class="pct">74,7%</span></div></td><td>20.550 / 27.500</td><td>36,10 €</td><td>741.920 €</td><td>38.000 €</td><td>19,5</td><td>1,85 €</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="note">Ingressos estimats = entrades venudes × preu mitjà. «€ ingrés / € pub.» = ingressos estimats ÷ inversió publicitària. Ocupació en taronja: per sota del 70%.</p>
+  </section>
+
+  <section>
+    <h2>Què ens diuen les dades</h2>
+    <div class="findings">
+      <article class="finding">
+        <span class="tag good">Funciona</span>
+        <h3>Els formats petits s'exhaureixen</h3>
+        <p>Pàdel, Futbol Base i Esports Urbans superen el 95% amb aforaments de 2.500 a 4.000 places. La Final de Pàdel (98%) té la millor rendibilitat publicitària del període: 24,8 € per euro invertit.</p>
+      </article>
+      <article class="finding">
+        <span class="tag warn">Cal revisar</span>
+        <h3>Els tres actes grans deixen 6.600 seients buits</h3>
+        <p>Bàsquet, Concert i Handbol es queden entre el 60% i el 65%. Al seu preu mitjà, aquests seients equivalen a uns 288.600 €, el 97% del potencial no venut del període.</p>
+      </article>
+      <article class="finding">
+        <span class="tag warn">Cal revisar</span>
+        <h3>El Concert factura més, però a un cost alt</h3>
+        <p>És l'acte amb més ingressos (270.400 €, el 36% del total), però també amb la inversió més gran (15.000 €) i la publicitat per entrada més cara (2,88 €). Quedaren 2.800 seients sense vendre.</p>
+      </article>
+      <article class="finding">
+        <span class="tag warn">Cal revisar</span>
+        <h3>El Clàssic d'Handbol és el menys eficient</h3>
+        <p>Ocupació més baixa (60%) i pitjor retorn publicitari (13,1 € per euro), molt per sota de la mitjana de 19,5.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Punts per decidir a la reunió</h2>
+    <ol class="decide">
+      <li>Aforament dels actes grans: reduir o modular l'espai del Bàsquet i el Concert, o mantenir-lo i canviar l'estratègia de preu i venda.</li>
+      <li>Pàdel exhaurit al 98%: valorar més aforament o un preu més alt a la propera edició.</li>
+      <li>Handbol: revisar la inversió i els canals de publicitat abans de repetir el format.</li>
+      <li>Fixar objectius d'ocupació i de retorn publicitari per esdeveniment, per poder mesurar el proper període contra un objectiu.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Límits de les dades</h2>
+    <ul class="caveats">
+      <li>Els ingressos són una estimació bruta: no descompten IVA, comissions de venda ni invitacions.</li>
+      <li>El fitxer no inclou objectius, pressupost ni dades d'anys anteriors, de manera que no es pot dir si el resultat és millor o pitjor del previst.</li>
+      <li>El retorn publicitari atribueix tots els ingressos a la publicitat; no separa vendes orgàniques ni d'abonats.</li>
+    </ul>
+  </section>
+
+  <footer>Font: entrades.csv · 6 esdeveniments del 14/09 al 06/12/2026 · preparat el 14/12/2026</footer>
+</div>

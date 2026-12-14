@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>L'ecosistema Claude — Formació</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/base.css?v=10">
+<link rel="stylesheet" href="css/spaces.css?v=10">
+<link rel="stylesheet" href="css/app.css?v=10">
+</head>
+<body class="loading">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><path d="M6 6v12M18 6a2.5 2.5 0 1 0 0-.01zM6 6a2.5 2.5 0 1 0 0-.01zM6 18a2.5 2.5 0 1 0 0-.01zM18 8.5c0 5-6 3.5-11 7"/></symbol>
+    <symbol id="i-term" viewBox="0 0 24 24"><path d="M5 17l6-5-6-5M13 18h7"/></symbol>
+    <symbol id="i-diff" viewBox="0 0 24 24"><path d="M12 4v10M7 9h10M7 19h10"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.6a4.2 4.2 0 0 1 .5 8.4z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-side" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><path d="M5 6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v9H5zM3 18.5h18"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
+    <symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 5-2 9 9 0 1 0-3.5 7.5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.3c2 .8 3.5 2.9 3.5 5.7"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 0V7a3 3 0 0 0-3-3zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 0"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="3.2"/></symbol>
+    <symbol id="i-rail" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0M12 16l4-5"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M6 17h12"/></symbol>
+    <symbol id="i-popout" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M18 14v5H5V6h5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.2 4.2M14.2 14.2l4.2 4.2M18.4 5.6l-4.2 4.2M9.8 14.2l-4.2 4.2"/></symbol>
+  </defs>
+</svg>
+
+<div id="stage" data-theme="dark">
+  <canvas id="bg"></canvas>
+
+  <!-- ══════════════════════════ EL MÓN ══════════════════════════ -->
+  <div id="drift"><div id="world" data-dim="0">
+
+    <div class="dots dots-near" data-wmax="3300" data-wk="0.9"></div>
+    <div class="dots dots-far" data-wmin="4600" data-wk="0.8"></div>
+
+    <!-- ruta de la presentació (visible de lluny) -->
+    <svg id="route" data-wmin="12500" viewBox="0 0 20200 9800" style="left:-400px;top:-400px;width:20200px;height:9800px">
+      <path d="M1360 940 H4060 V2340 Q4060 4700 4600 4700 H18300 Q19700 4700 19700 6000 V6700 Q19700 8400 18300 8400 H2200" />
+      <g>
+        <circle cx="1360" cy="940" r="46"/><circle cx="4060" cy="940" r="46"/><circle cx="4600" cy="4700" r="46"/>
+        <circle cx="6700" cy="4700" r="46"/><circle cx="10260" cy="4700" r="46"/><circle cx="13600" cy="4700" r="46"/><circle cx="19700" cy="4700" r="46"/><circle cx="2200" cy="8400" r="46"/>
+      </g>
+    </svg>
+
+    <!-- òrbites -->
+    <svg id="orbits" data-wmin="3400" viewBox="0 0 8000 8000" style="left:200px;top:300px;width:8000px;height:8000px">
+      <circle cx="4000" cy="4000" r="820"/><circle cx="4000" cy="4000" r="1500"/><circle cx="4000" cy="4000" r="2350"/><circle cx="4000" cy="4000" r="3300"/>
+      <g class="sat"><circle cx="2500" cy="4000" r="16"/><circle cx="5500" cy="4000" r="16"/><circle cx="4000" cy="1650" r="12"/><circle cx="5662" cy="5662" r="12"/><circle cx="1667" cy="1667" r="12"/><circle cx="6334" cy="1667" r="12"/></g>
+    </svg>
+
+    <!-- etiquetes de mapa (només molt de lluny) -->
+    <div class="maplabel" data-wmin="13500" style="left:0;top:-330px"><b>01</b>Introducció</div>
+    <div class="maplabel" data-wmin="13500" style="left:2700px;top:-330px"><b>02</b>Equivalències</div>
+    <div class="maplabel" data-wmin="13500" style="left:1300px;top:2900px"><b>03</b>L'ecosistema</div>
+    <div class="maplabel" data-wmin="13500" style="left:5500px;top:5080px"><b>04</b>La interfície</div>
+    <div class="maplabel" data-wmin="13500" style="left:6600px;top:1480px"><b>05</b>Personalització</div>
+    <div class="maplabel" data-wmin="13500" style="left:15400px;top:1380px"><b>06</b>Diferències amb Codex</div>
+    <div class="maplabel" data-wmin="13500" style="left:900px;top:6410px"><b>07</b>Mètode de treball</div>
+
+    <!-- ───────── 1 · INTRODUCCIÓ ───────── -->
+    <section class="space" id="sp-intro" style="left:0;top:0;width:1920px;height:1080px">
+      <div class="scene center" data-at="hola">
+        <p class="eyebrow fxc" style="--d:0">Formació</p>
+        <h1 class="h-mega" data-split style="--d:2;margin-top:26px;font-size:172px">L'ecosistema <em class="grad">Claude</em></h1>
+        <p class="lead fxc" style="--d:8;margin-top:38px">Com treballar amb Claude si ja feu servir ChatGPT i Codex.</p>
+      </div>
+      <div class="scene center" data-at="ofici">
+        <h1 class="h-1" data-split style="--d:0;color:var(--ink2)">Ja treballeu amb agents.</h1>
+        <h1 class="h-1" data-split style="--d:6;margin-top:18px">Avui veurem com es fa amb Claude.</h1>
+      </div>
+      <div class="scene" data-in="mapa">
+        <p class="eyebrow fxc" style="--d:0">Què veurem</p>
+        <div class="trio">
+          <div class="fxc" style="--d:2"><span class="num">01</span><h3 class="h-3">Equivalències</h3><p class="body">Com es diu a Claude el que ja feu servir.</p></div>
+          <div class="fxc" style="--d:3"><span class="num">02</span><h3 class="h-3">L'ecosistema</h3><p class="body">Les apps de Claude i per a què serveix cadascuna.</p></div>
+          <div class="fxc" style="--d:4"><span class="num">03</span><h3 class="h-3">La interfície</h3><p class="body">Sessions, seccions, bifurcar, xat lateral i entorns.</p></div>
+          <div class="fxc" style="--d:5"><span class="num">04</span><h3 class="h-3">Personalització</h3><p class="body">CLAUDE.md, memòria, skills, subagents, hooks, connectors i plugins.</p></div>
+          <div class="fxc" style="--d:6"><span class="num">05</span><h3 class="h-3">Diferències amb Codex</h3><p class="body">Rewind, workflows, estils de resposta i artifacts.</p></div>
+          <div class="fxc" style="--d:7"><span class="num">06</span><h3 class="h-3">Mètode de treball</h3><p class="body">Quatre pràctiques, amb exemples.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 2 · EQUIVALÈNCIES ───────── -->
+    <section class="space" id="sp-pont" style="left:2700px;top:0;width:1920px;height:1080px">
+      <div class="scene" data-in="pont">
+        <p class="eyebrow fxc" style="--d:0">Equivalències</p>
+        <h2 class="h-2" data-split style="--d:1;margin-top:14px">Chat, Work i Codex tenen equivalent directe a Claude.</h2>
+        <div class="pont">
+          <div class="pont-head fxc" style="--d:9"><span>ChatGPT</span><span></span><span>Claude</span></div>
+          <div class="pont-row fxc" style="--d:11"><span class="from">Chat</span><span class="via"><i></i><em>conversar</em><i></i></span><span class="to">Chat</span></div>
+          <div class="pont-row fxc" style="--d:14"><span class="from">Work</span><span class="via"><i></i><em>delegar tasques</em><i></i></span><span class="to">Cowork</span></div>
+          <div class="pont-row fxc" style="--d:17"><span class="from">Codex</span><span class="via"><i></i><em>treballar amb fitxers</em><i></i></span><span class="to"><em class="grad">Code</em></span></div>
+        </div>
+        <p class="pont-note fxc" style="--d:20">A Claude, Chat i Cowork ja comparteixen una sola conversa. Code és una pestanya a part, per treballar dins una carpeta.</p>
+      </div>
+    </section>
+
+    <section class="space" id="sp-map" style="left:2700px;top:1400px;width:1920px;height:1080px">
+      <div class="scene" data-in="pont-map">
+        <p class="eyebrow fxc" style="--d:0">Conceptes</p>
+        <h2 class="h-2" data-split style="--d:1;margin-top:14px">Com es diu cada concepte a Claude.</h2>
+        <div class="eqv">
+          <div class="fxc" style="--d:7"><span>AGENTS.md</span><i></i><b>CLAUDE.md</b></div>
+          <div class="fxc" style="--d:8"><span>Approve for me</span><i></i><b>Mode Auto</b></div>
+          <div class="fxc" style="--d:9"><span>Memories</span><i></i><b>Memòria automàtica</b></div>
+          <div class="fxc" style="--d:10"><span>/plan</span><i></i><b>Mode Plan</b></div>
+          <div class="fxc" style="--d:11"><span>Skills · $nom</span><i></i><b>Skills · /nom</b></div>
+          <div class="fxc" style="--d:12"><span>Review pane</span><i></i><b>Panell Changes</b></div>
+          <div class="fxc" style="--d:13"><span>Subagents</span><i></i><b>Subagents</b></div>
+          <div class="fxc" style="--d:14"><span>Codex Cloud</span><i></i><b>Sessions Cloud</b></div>
+          <div class="fxc" style="--d:15"><span>Hooks</span><i></i><b>Hooks</b></div>
+          <div class="fxc" style="--d:16"><span>Scheduled</span><i></i><b>Scheduled tasks</b></div>
+          <div class="fxc" style="--d:17"><span>Plugins Directory</span><i></i><b>Plugins i marketplaces</b></div>
+          <div class="fxc" style="--d:18"><span>Sites</span><i></i><b>Artifacts</b></div>
+          <div class="fxc" style="--d:19"><span>/fork</span><i></i><b>Bifurcar (Fork)</b></div>
+          <div class="fxc" style="--d:20"><span>/side · /btw</span><i></i><b>Xat lateral · /btw</b></div>
+        </div>
+        <p class="meta fxc" style="--d:23;margin-top:30px">Segons la documentació oficial de tots dos productes · desembre de 2026</p>
+      </div>
+    </section>
+
+    <!-- ───────── 3 · ECOSISTEMA ───────── -->
+    <div id="core" class="fx fx-scale" data-in="eco" style="left:3690px;top:3790px">
+      <div class="core-halo"></div>
+      <div class="core-orb">
+        <svg class="core-mark"><use href="#i-spark"/></svg>
+        <span>Claude</span>
+      </div>
+    </div>
+
+    <div class="eco-label fx" data-at="eco eco-base" style="left:1300px;top:3440px;width:1600px;--d:6">Chat <i>+</i> Cowork</div>
+    <div class="eco-label fx" data-at="eco eco-base" style="left:5500px;top:3440px;width:1600px;--d:9"><em class="grad">Code</em></div>
+    <div class="eco-verb fx" data-at="eco" style="left:1300px;top:4870px;width:1600px;--d:12">Conversar i delegar</div>
+    <div class="eco-verb fx" data-at="eco" style="left:5500px;top:4870px;width:1600px;--d:14">Treballar amb fitxers</div>
+
+    <!-- peça Chat + Cowork -->
+    <div id="chat-tilt" class="tilt fx fx-soft" data-in="eco" data-tilt="eco" style="left:1300px;top:3800px;--d:4">
+      <div id="chat-tile">
+        <div class="ct-bar"><span class="a-lights"><i></i><i></i><i></i></span></div>
+        <div class="ct-cols">
+          <div class="ct-card wide">
+            <div class="ct-bubble me">Prepara l'informe trimestral amb els fitxers de Drive i envia l'esborrany per Slack.</div>
+            <p class="ct-task">Informe trimestral</p>
+            <ul class="ct-list">
+              <li class="done">Llegir 14 fitxers de Drive</li>
+              <li class="done">Analitzar vendes.xlsx</li>
+              <li class="run">Muntar la presentació</li>
+              <li>Enviar l'esborrany per Slack</li>
+            </ul>
+            <div class="ct-input">Pregunta o demana una tasca…</div>
+          </div>
+          <div class="ct-card side">
+            <p class="ct-side-h">Fitxers</p>
+            <div class="ct-files col"><span>Informe-Q4.pptx</span><span>Resum.docx</span><span>vendes.xlsx</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="eco-chips fx" data-at="eco-chat" style="left:1300px;top:4862px;width:1600px;--d:6">
+      <span>Web</span><span>Escriptori</span><span>Mòbil</span><span>Chrome</span><span>Slack</span>
+    </div>
+
+    <!-- peça Code = la maqueta de l'app -->
+    <div id="app-glow" style="left:4900px;top:3350px"></div>
+    <div id="app-tilt" class="tilt fx fx-soft" data-in="eco" data-tilt="eco" style="left:5500px;top:3800px;--d:7">
+      <div id="app" data-focus="none" data-pane="none" data-mode="auto" data-menu="none" data-typed="0">
+
+        <aside class="a-side" data-zone="side">
+          <div class="a-top"><span class="a-lights"><i></i><i></i><i></i></span><svg class="ic"><use href="#i-side"/></svg></div>
+          <div class="a-seg"><span>Chat</span><span class="sel">Code</span></div>
+          <div class="a-new"><svg class="ic"><use href="#i-plus"/></svg>New<kbd>⌘N</kbd></div>
+          <div class="a-row"><svg class="ic"><use href="#i-clock"/></svg>Scheduled</div>
+          <div class="a-row"><svg class="ic"><use href="#i-grid"/></svg>Customize</div>
+          <div class="a-list" id="a-sesslist">
+            <div class="a-grp" id="a-sec1">Patrocinis<span class="grp-add"><svg class="ic"><use href="#i-plus"/></svg></span></div>
+            <div class="a-s sel"><i class="st run"></i><b>Dossier patrocinadors Copa Pàdel</b><em>ara</em></div>
+            <div class="a-s fork-row"><i class="st ok"></i><b>Dossier Copa Pàdel · versió curta</b><em>bifurcada</em></div>
+            <div class="a-s"><i class="st ask"></i><b>Proposta Gala Bàsquet</b><em>2 min</em></div>
+            <div class="a-grp">Premsa</div>
+            <div class="a-s"><svg class="ic st-ic"><use href="#i-cloud"/></svg><b>Resum de premsa setmanal</b><em>núvol</em></div>
+            <div class="a-s old"><i class="st ok"></i><b>Notes de premsa Handbol</b><em>dj.</em></div>
+            <div class="a-grp">Scheduled</div>
+            <div class="a-s"><svg class="ic st-ic"><use href="#i-clock"/></svg><b>Informe setmanal d'entrades</b><em>dl. 9:00</em></div>
+            <div class="pop pop-sec">
+              <div><svg class="ic"><use href="#i-edit"/></svg>New session</div>
+              <div><svg class="ic"><use href="#i-folder"/></svg>New section</div>
+              <div><svg class="ic"><use href="#i-laptop"/></svg>New environment</div>
+            </div>
+          </div>
+          <div class="a-foot">
+            <div class="a-user"><span class="av">M</span><b>Marta</b><em>Team</em></div>
+          </div>
+        </aside>
+
+        <main class="a-main">
+          <header class="a-head" data-zone="head">
+            <b>Dossier patrocinadors Copa Pàdel</b>
+            <span class="a-more"><svg class="ic"><use href="#i-more"/></svg></span>
+            <span class="a-tools">
+              <span class="tool t-changes"><svg class="ic"><use href="#i-diff"/></svg></span>
+              <span class="tool t-browser"><svg class="ic"><use href="#i-globe"/></svg></span>
+              <span class="tool t-files"><svg class="ic"><use href="#i-file"/></svg></span>
+              <span class="tool t-rail"><svg class="ic"><use href="#i-rail"/></svg></span>
+            </span>
+          </header>
+          <div class="pop pop-more">
+            <div><svg class="ic"><use href="#i-edit"/></svg>Rename</div>
+            <div class="on-item"><svg class="ic"><use href="#i-branch"/></svg>Fork</div>
+            <div><svg class="ic"><use href="#i-cloud"/></svg>Continue in cloud</div>
+            <div><svg class="ic"><use href="#i-box"/></svg>Archive</div>
+          </div>
+
+          <div class="a-thread" data-zone="thread">
+            <div class="a-col" id="a-thread">
+              <div class="m-user" id="a-msg1">Prepara el dossier per als patrocinadors de la Copa Pàdel amb les dades d'entrades.xlsx i la guia de marca. Fes-ne també una versió web i revisa-la al navegador.</div>
+              <div class="m-claude">
+                <p>He llegit les dades i la guia de marca. Calculo l'ocupació i els ingressos de cada edició i preparo el dossier en dos formats.</p>
+                <div class="tool-row"><svg class="ic"><use href="#i-file"/></svg>Read <b>4 files</b><span>entrades.xlsx · guia-marca.pdf</span></div>
+                <div class="tool-row"><svg class="ic"><use href="#i-edit"/></svg>Created <b>dossier.md</b><span class="plus">+58</span><span class="minus">−4</span></div>
+                <div class="tool-row"><svg class="ic"><use href="#i-term"/></svg>Ran <b>python</b><span>3 gràfics d'ocupació</span></div>
+                <div class="tasks">
+                  <div class="tasks-h">Tasks<span>2 of 5</span></div>
+                  <div class="t done"><i></i>Llegir les dades i la guia de marca</div>
+                  <div class="t done"><i></i>Calcular ocupació i ingressos</div>
+                  <div class="t run"><i></i>Redactar el dossier</div>
+                  <div class="t"><i></i>Comprovar cada xifra amb l'Excel</div>
+                  <div class="t"><i></i>Fer la versió web i revisar-la al navegador</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="a-compwrap">
+            <div class="a-composer" id="a-composer">
+              <div class="a-input" data-zone="input"><span class="ph">Reply to Claude…</span><span class="typed">/init</span></div>
+              <div class="a-controls" id="a-controls" data-zone="controls">
+                <span class="c-btn" id="a-plus"><svg class="ic"><use href="#i-plus"/></svg></span>
+                <span class="c-chip" id="a-env"><svg class="ic"><use href="#i-laptop"/></svg>Local<svg class="ic sm"><use href="#i-chev"/></svg></span>
+                <span class="c-chip"><svg class="ic"><use href="#i-folder"/></svg>~/LINE/Patrocinis</span>
+                <span class="grow"></span>
+                <span class="c-chip mode" id="a-mode"><i class="dot"></i><span class="mode-name"></span><svg class="ic sm"><use href="#i-chev"/></svg></span>
+                <span class="c-chip">Fable 5.2<svg class="ic sm"><use href="#i-chev"/></svg></span>
+                <span class="ring"></span>
+                <span class="send stop"><i></i></span>
+              </div>
+              <div class="pop pop-plus">
+                <div><svg class="ic"><use href="#i-file"/></svg>Add files or photos</div>
+                <div><svg class="ic"><use href="#i-term"/></svg>Slash commands</div>
+                <div><svg class="ic"><use href="#i-book"/></svg>Skills</div>
+                <div><svg class="ic"><use href="#i-plug"/></svg>Connectors</div>
+                <div><svg class="ic"><use href="#i-box"/></svg>Plugins</div>
+              </div>
+              <div class="pop pop-env">
+                <div class="env-on"><svg class="ic"><use href="#i-laptop"/></svg>Local<em>aquest ordinador</em></div>
+                <div><svg class="ic"><use href="#i-cloud"/></svg>Cloud<em>servidors d'Anthropic</em></div>
+                <div><svg class="ic"><use href="#i-term"/></svg>SSH<em>un altre ordinador</em></div>
+                <div class="env-new"><svg class="ic"><use href="#i-plus"/></svg>New environment</div>
+              </div>
+              <div class="pop pop-modes">
+                <div class="mo m-manual"><i class="dot"></i>Manual</div>
+                <div class="mo m-edits"><i class="dot"></i>Accept edits</div>
+                <div class="mo m-plan"><i class="dot"></i>Plan</div>
+                <div class="mo m-auto"><i class="dot"></i>Auto</div>
+                <div class="mo m-bypass"><i class="dot"></i>Bypass permissions</div>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <aside class="a-rail" data-zone="rail" id="a-rail">
+          <div class="r-in">
+            <div class="r-card" id="a-card-env">
+              <div class="r-h"><svg class="ic"><use href="#i-laptop"/></svg>Environment<span class="r-sub">Local</span></div>
+              <div class="r-row"><svg class="ic"><use href="#i-folder"/></svg>~/LINE/Patrocinis</div>
+              <div class="r-links"><span><svg class="ic"><use href="#i-book"/></svg>Instructions</span><span><svg class="ic"><use href="#i-brain"/></svg>Memory</span></div>
+              <div class="r-row r-rc">Remote Control<i class="sw"></i></div>
+            </div>
+            <div class="r-card" id="a-card-changes">
+              <div class="r-h"><svg class="ic"><use href="#i-diff"/></svg>Changes<span class="r-sub"><span class="plus">+62</span> <span class="minus">−4</span></span></div>
+              <div class="r-row"><svg class="ic"><use href="#i-file"/></svg>dossier.md<em><span class="plus">+58</span> <span class="minus">−4</span></em></div>
+              <div class="r-row"><svg class="ic"><use href="#i-file"/></svg>dossier.html<em><span class="plus">+4</span></em></div>
+            </div>
+            <div class="r-card" id="a-card-tasks">
+              <div class="r-h"><svg class="ic"><use href="#i-users"/></svg>Running<span class="r-sub">1</span></div>
+              <div class="r-row"><i class="live"></i>Subagent · comprovar les xifres</div>
+            </div>
+            <div class="r-card" id="a-card-ctx">
+              <div class="r-h"><svg class="ic"><use href="#i-gauge"/></svg>Context<span class="r-sub">38%</span></div>
+              <div class="r-bar"><i></i></div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="a-pane" data-zone="pane">
+          <div class="p-in">
+            <div class="p-head">
+              <span class="p-name"><span class="pn-changes"><svg class="ic"><use href="#i-diff"/></svg>Changes</span><span class="pn-side"><svg class="ic"><use href="#i-side"/></svg>Side chat</span><span class="pn-browser"><svg class="ic"><use href="#i-globe"/></svg>Browser</span><span class="pn-plan"><svg class="ic"><use href="#i-file"/></svg>Plan</span></span>
+              <span class="p-ctl"><svg class="ic"><use href="#i-min"/></svg><svg class="ic"><use href="#i-popout"/></svg><svg class="ic"><use href="#i-x"/></svg></span>
+            </div>
+
+            <div class="p-body p-changes">
+              <div class="p-sum">2 files changed <span class="plus">+62</span> <span class="minus">−4</span></div>
+              <div class="p-file sel"><svg class="ic"><use href="#i-file"/></svg>dossier.md<span class="plus">+58</span><span class="minus">−4</span></div>
+              <div class="diff">
+                <div class="dl"><u>12</u><span>## L'edició 2026 en xifres</span></div>
+                <div class="dl del"><u>13</u><span>- Assistència: unes 3.900 persones</span></div>
+                <div class="dl add"><u>13</u><span>- Assistència: 3.920 persones (98% de l'aforament)</span></div>
+                <div class="dl add"><u>14</u><span>- Ingressos per entrades: 148.960 €</span></div>
+                <div class="dl add cmt"><u>15</u><span>- Retorn de la publicitat: 24,8 € per euro</span></div>
+                <div class="d-comment"><b>Marta</b> Afegeix-hi la comparació amb l'edició 2025.</div>
+                <div class="dl add"><u>16</u><span></span></div>
+                <div class="dl add"><u>17</u><span>## Per què patrocinar la Copa</span></div>
+                <div class="dl"><u>18</u><span>Un públic jove i fidel, amb entrades exhaurides.</span></div>
+              </div>
+              <div class="p-file"><svg class="ic"><use href="#i-file"/></svg>dossier.html<span class="plus">+4</span><span class="minus">−0</span></div>
+            </div>
+
+            <div class="p-body p-side">
+              <p class="sc-note">Llegeix la conversa fins aquí. El que hi parleu no s'afegeix a la sessió.</p>
+              <div class="sc-q">Què vol dir «retorn de la publicitat» al dossier?</div>
+              <div class="sc-a">Són els ingressos per entrades dividits per la inversió en publicitat: 148.960 € ÷ 6.000 € = <b>24,8 €</b> per cada euro invertit. Ho he tret d'<code>entrades.xlsx</code>, columnes de preu i publicitat.</div>
+              <div class="sc-input">Ask a side question…</div>
+            </div>
+
+            <div class="p-body p-browser">
+              <div class="b-url"><svg class="ic"><use href="#i-file"/></svg>~/LINE/Patrocinis/dossier.html</div>
+              <div class="b-page">
+                <div class="b-nav"><b>LINE · Copa Pàdel 2026</b><span></span><span></span><span></span></div>
+                <div class="b-hero">
+                  <small>Dossier de patrocini</small>
+                  <strong>98% d'ocupació.</strong>
+                  <div class="b-stats"><span><b>3.920</b>espectadors</span><span><b>148.960 €</b>en entrades</span><span><b>24,8 €</b>per € de publicitat</span></div>
+                </div>
+                <div class="b-cards"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+
+            <div class="p-body p-plan">
+              <h5>Pla · Dossier per a patrocinadors</h5>
+              <ol>
+                <li><b>Llegir</b> <code>entrades.xlsx</code> i la guia de marca.</li>
+                <li><b>Calcular</b> ocupació, ingressos i retorn de la publicitat.</li>
+                <li><b>Redactar</b> el dossier a <code>dossier.md</code>.</li>
+                <li><b>Comprovar</b> cada xifra amb l'Excel.</li>
+                <li><b>Fer</b> la versió web i revisar-la al navegador amb una captura.</li>
+              </ol>
+              <div class="plan-foot"><span class="btn">Keep planning</span><span class="btn pri">Approve plan</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="eco-chips fx" data-at="eco-code" style="left:5500px;top:4862px;width:1600px;--d:6">
+      <span>Escriptori</span><span>Web</span><span>Mòbil</span><span>Terminal</span><span>IDE</span>
+    </div>
+
+    <!-- etiquetes de zones -->
+    <div class="zone-labels fx fx-fade" data-at="app-zones" style="left:5500px;top:3688px;width:1600px">
+      <div style="width:262px"><b>Sessions</b><span>les tasques obertes</span></div>
+      <div style="flex:1"><b>Conversa</b><span>el que fa Claude</span></div>
+      <div style="width:300px"><b>Detalls de la sessió</b><span>entorn, canvis, tasques i context</span></div>
+    </div>
+
+    <!-- mòbil (Remote Control) -->
+    <div id="phone" class="fx" data-at="app-remote" style="left:7262px;top:4150px;--d:4">
+      <div class="ph-notch"></div>
+      <div class="ph-title">Dossier patrocinadors Copa Pàdel</div>
+      <div class="ph-status"><i></i>Treballant · pas 4 de 5</div>
+      <div class="ph-msg">Dossier acabat. Vull crear un esborrany de correu amb el PDF adjunt (connector de Gmail).</div>
+      <div class="ph-btns"><span>Deny</span><span class="pri">Allow</span></div>
+      <div class="ph-input">Reply to Claude…</div>
+    </div>
+
+    <!-- base comuna -->
+    <div id="eco-base" data-in="eco-base" style="left:2400px;top:5470px;width:3600px">
+      <span class="fxc" style="--d:0">Connectors</span><span class="fxc" style="--d:2">Skills</span><span class="fxc" style="--d:4">Plugins</span><span class="fxc" style="--d:6">Memòria</span><span class="fxc" style="--d:8">Artifacts</span>
+    </div>
+
+    <!-- entorn: local o núvol -->
+    <section class="space" id="sp-env" style="left:7300px;top:5250px;width:1920px;height:1080px">
+      <div class="scene dx env-lite" data-in="env-vs">
+        <p class="eyebrow fxc" style="--d:0">Entorn · on treballa Claude</p>
+        <h2 class="dx-title" data-split style="--d:1">Local per defecte. El núvol, per a feines concretes.</h2>
+        <div class="vs2">
+          <div class="vs-col fxc" style="--d:7">
+            <h4><svg class="ic"><use href="#i-laptop"/></svg>Local <em class="tag">recomanat</em></h4>
+            <ul class="ticks">
+              <li class="y">Veu les vostres carpetes i connectors.</li>
+              <li class="n">Cal tenir l'ordinador encès.</li>
+            </ul>
+            <p class="vs-share"><b>Per compartir:</b> un artifact o el fitxer a SharePoint.</p>
+          </div>
+          <div class="vs-col fxc" style="--d:9">
+            <h4><svg class="ic"><use href="#i-cloud"/></svg>Cloud</h4>
+            <ul class="ticks">
+              <li class="y">Continua amb el portàtil tancat.</li>
+              <li class="n">No veu els fitxers de l'ordinador.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="vs-uses fxc" style="--d:12">
+          <p class="eyebrow">El núvol serveix per a</p>
+          <div><span><b>Tasques programades</b>un informe cada dilluns</span><span><b>Projects</b>fitxers pujats, sense carpeta</span><span><b>Remote Control</b>seguir la sessió des del mòbil</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 5 · PERSONALITZACIÓ ───────── -->
+    <section class="space" id="sp-k" style="left:8900px;top:3760px;width:1920px;height:1080px">
+      <div class="k-head" data-at="bento">
+        <p class="eyebrow fxc" style="--d:0">Personalització</p>
+        <h2 class="h-2" data-split style="--d:1">Set peces per adaptar Claude Code.</h2>
+      </div>
+      <div class="bento" data-in="bento">
+        <div class="tile t-wide fxc" id="k-claudemd" style="--d:4">
+          <div class="tile-txt">
+            <svg class="ic"><use href="#i-file"/></svg>
+            <h4>CLAUDE.md</h4>
+            <p>Instruccions del projecte que es carreguen a cada sessió.</p>
+            <ul class="tile-facts fx fx-fade" data-at="k-claudemd" style="--d:3">
+              <li>Menys de 200 línies</li><li><code>/init</code> en fa l'esborrany</li><li>Equival a AGENTS.md</li>
+            </ul>
+          </div>
+          <pre class="tile-code"><b># Patrocinis · LINE</b>
+
+<b>## Qui som</b>
+Esdeveniments esportius
+Textos en català i castellà
+
+<b>## On són les coses</b>
+Dades: entrades.xlsx
+Marca: guia-marca.pdf
+
+<b>## Atenció</b>
+No toquis /Contractes signats</pre>
+        </div>
+        <div class="tile fxc" id="k-mem" style="--d:6">
+          <svg class="ic"><use href="#i-brain"/></svg>
+          <h4>Memòria</h4>
+          <p>Notes que Claude escriu entre sessions.</p>
+          <div class="tile-more fx fx-fade" data-at="k-mem" style="--d:3"><code>MEMORY.md</code> és l'índex; cada nota, un fitxer. Preferències, decisions i correccions que no caldrà repetir.</div>
+        </div>
+        <div class="tile fxc" id="k-skills" style="--d:8">
+          <svg class="ic"><use href="#i-book"/></svg>
+          <h4>Skills</h4>
+          <p>Procediments reutilitzables.</p>
+          <div class="tile-more fx fx-fade" data-at="k-skills" style="--d:3">Un <code>SKILL.md</code> per procediment. S'invoca amb <code>/nom</code> o es carrega sol quan toca.</div>
+        </div>
+        <div class="tile fxc" id="k-sub" style="--d:10">
+          <svg class="ic"><use href="#i-users"/></svg>
+          <h4>Subagents</h4>
+          <p>Ajudants amb context propi.</p>
+          <div class="tile-more fx fx-fade" data-at="k-sub" style="--d:3">Treballen en paral·lel, amb context propi, i tornen un resum. Integrats: Explore, Plan i general-purpose.</div>
+        </div>
+        <div class="tile fxc" id="k-hooks" style="--d:12">
+          <svg class="ic"><use href="#i-bolt"/></svg>
+          <h4>Hooks</h4>
+          <p>Accions automàtiques en moments fixos.</p>
+          <div class="tile-more fx fx-fade" data-at="k-hooks" style="--d:3">Els executa l'app, no Claude: es compleixen sempre, encara que Claude se n'oblidi.</div>
+        </div>
+        <div class="tile fxc" id="k-mcp" style="--d:14">
+          <svg class="ic"><use href="#i-plug"/></svg>
+          <h4>Connectors</h4>
+          <p>Eines i dades externes (MCP).</p>
+          <div class="tile-more fx fx-fade" data-at="k-mcp" style="--d:3">SharePoint, Outlook, Drive, HubSpot… S'afegeixen amb <b>+</b> › Connectors.</div>
+        </div>
+        <div class="tile fxc" id="k-plugins" style="--d:16">
+          <svg class="ic"><use href="#i-box"/></svg>
+          <h4>Plugins</h4>
+          <p>Paquets per compartir la configuració.</p>
+          <div class="tile-more fx fx-fade" data-at="k-mcp" style="--d:5">Skills, hooks, subagents i connectors en un paquet. S'instal·len del marketplace oficial o del de l'equip.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- subagents -->
+    <section class="space" id="sp-sub" style="left:6600px;top:2000px;width:1920px;height:1080px">
+      <div class="scene dx" data-in="sub-detail">
+        <p class="eyebrow fxc" style="--d:0">Subagents</p>
+        <h2 class="dx-title" data-split style="--d:1">Ajudants que treballen en paral·lel i us tornen un resum.</h2>
+        <div class="dx-row">
+          <div class="sub-dia fxc" style="--d:6">
+            <div class="sd-main"><b>Sessió principal</b><span>«Revisa els 45 contractes de patrocini i fes-me una taula amb les dates de renovació.»</span></div>
+            <div class="sd-agents">
+              <div><b>Subagent 1</b><span>contractes 1–15</span></div>
+              <div><b>Subagent 2</b><span>contractes 16–30</span></div>
+              <div><b>Subagent 3</b><span>contractes 31–45</span></div>
+            </div>
+            <div class="sd-back">Cada subagent torna un resum curt. Claude els ajunta en una taula.</div>
+          </div>
+          <div class="qa fxc" style="--d:9">
+            <div><h5>Són automàtics?</h5><p>Sí: Claude en llança quan la feina ho demana. També els podeu demanar: «fes-ho amb tres subagents en paral·lel».</p></div>
+            <div><h5>Quin context tenen?</h5><p>Comencen de zero. No veuen la conversa, només l'encàrrec que els escriu Claude.</p></div>
+            <div><h5>Se'n poden llançar diversos?</h5><p>Sí, alhora. Surten al panell <b>Background tasks</b>, on es poden seguir i aturar.</p></div>
+            <div><h5>Què hi guanyem?</h5><p>Temps, i una conversa principal més neta. A canvi gasten més ús del pla. No són més intel·ligents: són més mans.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- hooks -->
+    <section class="space" id="sp-hooks" style="left:8700px;top:2000px;width:1920px;height:1080px">
+      <div class="scene dx" data-in="hooks-detail">
+        <p class="eyebrow fxc" style="--d:0">Hooks</p>
+        <h2 class="dx-title" data-split style="--d:1">Regles que l'app aplica sempre, en un moment concret.</h2>
+        <div class="hk-line fxc" style="--d:6">
+          <div><em>En començar la sessió</em><p>Afegeix al context la data d'avui i el calendari d'esdeveniments de la setmana.</p></div>
+          <div><em>Abans d'una acció</em><p>No deixis editar res de <b>Contractes signats</b>. Demana confirmació abans d'enviar un correu.</p></div>
+          <div><em>Després d'editar</em><p>Desa una còpia del fitxer a la carpeta Històric i apunta el canvi en un registre.</p></div>
+          <div><em>Quan demana permís</em><p>Envia'm un avís per Slack quan necessiti el meu permís.</p></div>
+          <div><em>Quan acaba</em><p>Comprova que ha fet totes les tasques demanades. Si no, que continuï.</p></div>
+        </div>
+        <div class="dx-3 fxc" style="--d:10">
+          <div><h5>Com es crea</h5><p>Demaneu-ho a Claude amb paraules: «crea un hook que…». Ell escriu la configuració als settings.</p></div>
+          <div><h5>Hook o CLAUDE.md?</h5><p>El CLAUDE.md és una instrucció que Claude acostuma a seguir. El hook el fa l'app, cada vegada.</p></div>
+          <div><h5>Compte</h5><p>S'executa amb els vostres permisos. Feu servir només hooks que entengueu o d'una font de confiança.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- plugin: exemple real -->
+    <section class="space" id="sp-plug" style="left:10800px;top:2000px;width:1920px;height:1080px">
+      <div class="scene dx" data-in="plugins-detail">
+        <p class="eyebrow fxc" style="--d:0">Plugins · exemple real</p>
+        <h2 class="dx-title" data-split style="--d:1">Un plugin és una carpeta que porta diverses peces juntes.</h2>
+        <div class="dx-row">
+          <pre class="tree fxc" style="--d:6"><b>marketing/</b>                    <i>v1.2.0 · Anthropic</i>
+├─ .claude-plugin/plugin.json  <i>nom, versió, autor</i>
+├─ skills/                     <i>8 skills</i>
+│  ├─ campaign-plan/SKILL.md
+│  ├─ brand-review/SKILL.md
+│  ├─ content-creation/SKILL.md
+│  └─ … 5 més
+├─ .mcp.json                   <i>13 connectors</i>
+│     Slack · Canva · Figma · HubSpot
+│     Notion · Gmail · Google Calendar…
+├─ CONNECTORS.md   <i>quin connector fa cada feina</i>
+└─ README.md</pre>
+          <div class="qa one fxc" style="--d:9">
+            <div><h5>Com es fa servir</h5><p>Les skills porten el nom del plugin al davant: <code>/marketing:campaign-plan</code>. Claude també les fa servir sol quan toca.</p></div>
+            <div><h5>Com es distribueix</h5><p>Des d'un <b>marketplace</b>, que és un catàleg: el d'Anthropic, el de la comunitat o el de l'empresa. S'instal·la amb <b>+</b> › Plugins.</p></div>
+            <div><h5>A tot l'equip</h5><p>Als plans Team i Enterprise, l'administrador el pot oferir, instal·lar per defecte o fer obligatori. També es pot crear amb Claude des de Customize › Plugins.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- skill, connector o plugin -->
+    <section class="space" id="sp-plugvs" style="left:12900px;top:2000px;width:1920px;height:1080px">
+      <div class="scene dx" data-in="plugins-vs">
+        <p class="eyebrow fxc" style="--d:0">Skill, connector o plugin</p>
+        <h2 class="dx-title" data-split style="--d:1">Tres peces diferents. El plugin les empaqueta.</h2>
+        <div class="dx-3 big fxc" style="--d:6">
+          <div><span class="k-ic"><svg class="ic"><use href="#i-book"/></svg></span><h4>Carpeta de skill</h4><p class="what">El <b>com</b>: instruccions i fitxers de suport.</p><p><code>SKILL.md</code> + scripts, plantilles, <code>.json</code>. Pot dir «fes servir el connector de HubSpot», però no l'instal·la.</p></div>
+          <div><span class="k-ic"><svg class="ic"><use href="#i-plug"/></svg></span><h4>Connector</h4><p class="what">L'<b>accés</b> a un servei extern.</p><p>SharePoint, Gmail, HubSpot… Dona eines per llegir i actuar, però no sap el procediment.</p></div>
+          <div class="hi"><span class="k-ic"><svg class="ic"><use href="#i-box"/></svg></span><h4>Plugin</h4><p class="what">El <b>paquet</b>: skills, connectors, hooks i subagents.</p><p>Una sola instal·lació, amb versió i actualitzacions.</p></div>
+        </div>
+        <div class="proscons fxc" style="--d:10">
+          <div><h5>Plugin</h5><p class="pro">Una instal·lació · s'actualitza des del marketplace · l'empresa el pot desplegar a tothom</p><p class="con">Tot el que porta s'activa a cada sessió · menys control · els de tercers no els revisa Anthropic</p></div>
+          <div><h5>Skill i connector per separat</h5><p class="pro">Control total: l'editeu quan vulgueu · només hi ha el que feu servir</p><p class="con">Cadascú l'instal·la i el manté · les còpies es desquadren · sense el connector, la skill no pot fer la feina</p></div>
+        </div>
+        <p class="meta fxc" style="--d:13">Primer, una skill vostra. Quan funcioni i la vulgui fer servir l'equip, convertiu-la en plugin.</p>
+      </div>
+    </section>
+
+    <!-- ───────── 6 · DIFERÈNCIES AMB CODEX ───────── -->
+    <section class="space" id="sp-d" style="left:11300px;top:3220px;width:3840px;height:2160px">
+      <div class="d-head" data-in="only" data-wmin="3400">
+        <h2 data-split style="--d:0">On Claude Code es diferencia de Codex</h2>
+        <p class="fxc" style="--d:5">Segons la documentació oficial de tots dos productes, desembre de 2026.</p>
+      </div>
+      <div class="d-grid" data-in="only">
+        <article class="d-card fxc" id="d1" style="--d:7">
+          <div class="d-txt">
+            <span class="num">01 · Desfer canvis</span>
+            <h3>Checkpoints</h3>
+            <p>Torneu a un missatge anterior: la conversa, el que Claude recorda i els fitxers que ha editat tornen enrere.</p>
+            <small>Al terminal, <kbd>Esc</kbd> <kbd>Esc</kbd> o <code>/rewind</code>. Codex no torna enrere fitxers i conversa alhora.</small>
+          </div>
+          <div class="d-vis v-rewind">
+            <i></i><i></i><i></i><i class="now"></i><i class="gone"></i><i class="gone"></i>
+            <span class="arc"></span>
+          </div>
+        </article>
+        <article class="d-card fxc" id="d2" style="--d:9">
+          <div class="d-txt">
+            <span class="num">02 · Orquestrar subagents</span>
+            <h3>Workflows</h3>
+            <p>Una recepta reparteix una feina gran entre molts subagents i en comprova el resultat.</p>
+            <small>A Codex, els subagents es llancen quan els demaneu i el model decideix com combinar-los.</small>
+          </div>
+          <div class="d-vis v-flow">
+            <b>script</b>
+            <div><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <b class="end">verificació</b>
+          </div>
+        </article>
+        <article class="d-card fxc" id="d3" style="--d:11">
+          <div class="d-txt">
+            <span class="num">03 · Estil de les respostes</span>
+            <h3>Output styles</h3>
+            <p>Cinc maneres de respondre, de concisa a didàctica. Canvia la forma, no la feina.</p>
+            <small>A l'app: Configuració › Code › Output style. Codex no en té.</small>
+          </div>
+          <div class="d-vis v-styles"><span>Default</span><span>Proactive</span><span>Concise</span><span class="hi">Explanatory</span><span class="hi">Learning</span></div>
+        </article>
+        <article class="d-card fxc" id="d4" style="--d:13">
+          <div class="d-txt">
+            <span class="num">04 · Pàgines interactives</span>
+            <h3>Artifacts</h3>
+            <p>Claude crea una pàgina interactiva a partir de la conversa. És privada fins que la compartiu.</p>
+            <small>A Codex, l'equivalent són els Sites: webs més completes (dades, inici de sessió, domini).</small>
+          </div>
+          <div class="d-vis v-art">
+            <div class="art-bar"><i></i><i></i><i></i><em>Privat</em></div>
+            <div class="art-chart"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:84%"></i><i style="height:70%"></i><i style="height:96%"></i></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="space" id="sp-dc" style="left:12260px;top:5560px;width:1920px;height:1080px">
+      <div class="scene" data-in="codex">
+        <p class="eyebrow fxc" style="--d:0">Comparació</p>
+        <h2 class="h-2" data-split style="--d:1;margin-top:14px">Punts forts de Codex</h2>
+        <div class="quad">
+          <div class="fxc" style="--d:8"><h4>Tasques per esdeveniment</h4><p>A ChatGPT web i mòbil, un correu nou o un missatge de Slack pot disparar una tasca.</p></div>
+          <div class="fxc" style="--d:10"><h4>Aïllament per defecte</h4><p>El que executa Codex queda tancat dins la carpeta des del primer moment. A Claude Code s'activa a part.</p></div>
+          <div class="fxc" style="--d:12"><h4>Hooks amb aprovació</h4><p>Cada hook nou o modificat s'ha de revisar i aprovar abans que s'executi.</p></div>
+          <div class="fxc" style="--d:14"><h4>Projectes compartits amb ChatGPT</h4><p>Els projectes de ChatGPT (fitxers i instruccions) també es fan servir a Codex.</p></div>
+        </div>
+        <p class="lead fxc" style="--d:18;margin-top:40px">Totes dues fan el mateix tipus de feina. <span class="hi">Gravar una demostració per crear una skill ja ho tenen les dues</span> (Codex: Record &amp; Replay · Claude: Record a skill, a Cowork).</p>
+      </div>
+    </section>
+
+    <!-- rewind, /clear i bifurcar -->
+    <section class="space" id="sp-rew" style="left:15400px;top:1900px;width:1920px;height:1080px">
+      <div class="scene dx" data-in="rewind-ctx">
+        <p class="eyebrow fxc" style="--d:0">Rewind, /clear i bifurcar</p>
+        <h2 class="dx-title" data-split style="--d:1">Si torneu enrere, Claude també oblida el que venia després.</h2>
+        <table class="ctx-t fxc" style="--d:6">
+          <thead><tr><th></th><th>Conversa</th><th>Context<small>el que Claude té present</small></th><th>Fitxers</th></tr></thead>
+          <tbody>
+            <tr><th>Rewind · només la conversa<small>a l'app: Restore conversation</small></th><td>Torna al missatge triat</td><td class="b">Torna enrere</td><td>No es toquen</td></tr>
+            <tr><th>Rewind · fitxers i conversa<small>a l'app: Restore code and conversation</small></th><td>Torna al missatge triat</td><td class="b">Torna enrere</td><td class="b">Tornen com eren<small>els que ha editat Claude</small></td></tr>
+            <tr><th>/clear</th><td>Comença buida</td><td class="b">Es buida<small>rellegeix CLAUDE.md i la memòria</small></td><td>No es toquen</td></tr>
+            <tr><th>/compact</th><td>Es resumeix</td><td>Queda el resum</td><td>No es toquen</td></tr>
+            <tr><th>Bifurcar</th><td>Una còpia en una sessió nova</td><td>La còpia té el mateix context</td><td class="w">Els mateixos fitxers, compartits</td></tr>
+          </tbody>
+        </table>
+        <p class="warn fxc" style="--d:10"><b>No es desfà:</b> correus o missatges enviats, canvis fets amb connectors, fitxers canviats per scripts o subagents i edicions d'altres persones.</p>
+      </div>
+    </section>
+
+    <!-- workflows -->
+    <section class="space" id="sp-wf" style="left:17500px;top:1900px;width:1920px;height:1080px">
+      <div class="scene dx" data-in="wf-detail">
+        <p class="eyebrow fxc" style="--d:0">Workflows · exemple</p>
+        <h2 class="dx-title" data-split style="--d:1">Una recepta que reparteix una feina gran entre molts subagents.</h2>
+        <div class="wf-dia fxc" style="--d:6">
+          <div class="wf-step"><b>1 · Ho demaneu</b><span>«Revisa els 40 contractes de patrocini. Fes servir un workflow.»</span></div>
+          <div class="wf-step"><b>2 · Claude escriu la recepta</b><span>Fases, quants agents i com es comprova. L'app us demana permís.</span></div>
+          <div class="wf-step"><b>3 · Revisió en paral·lel</b><span class="dots8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>8 subagents, 5 contractes cadascun</span></div>
+          <div class="wf-step"><b>4 · Comprovació</b><span>Altres subagents intenten rebatre cada troballa.</span></div>
+          <div class="wf-step end"><b>5 · Resultat</b><span>Una taula verificada. A la conversa només arriba això.</span></div>
+        </div>
+        <div class="dx-3 fxc" style="--d:10">
+          <div><h5>Com s'activa</h5><p>Escriviu «fes servir un workflow» o la paraula <b>ultracode</b>. El progrés es veu al panell Background tasks.</p></div>
+          <div><h5>Subagents o workflow?</h5><p>Amb subagents, Claude decideix pas a pas i cada resultat li omple el context. Amb un workflow, la recepta mana i Claude només rep el final. La recepta es pot desar i repetir.</p></div>
+          <div><h5>I a Codex?</h5><p>Codex també fa subagents en paral·lel si li ho demaneu, i el model decideix com combinar-los. No té una recepta que es pugui desar i repetir.</p></div>
+        </div>
+        <p class="meta fxc" style="--d:13">Gasta més ús del pla que una conversa normal. Val la pena amb moltes peces iguals o quan voleu una segona revisió.</p>
+      </div>
+    </section>
+
+    <!-- output styles: exemple real -->
+    <section class="space" id="sp-styles" data-focus="none" style="left:15400px;top:3220px;width:3840px;height:2160px">
+      <div class="st-grid" data-in="styles">
+        <article class="sx intro fxc" style="--d:0">
+          <p class="eyebrow">Output styles · exemple real</p>
+          <h2>La mateixa petició, cinc estils.</h2>
+          <div class="sx-prompt">«Prepara el resum de resultats d'entrades per a la reunió de direcció de dilluns a partir d'entrades.csv.»</div>
+          <p class="sx-how">Respostes reals de Claude Code (14 de desembre de 2026). Mateix model, mateix fitxer i mateixa petició: només canvia l'estil.<br><b>Com es canvia:</b> Configuració › Code › Output style. També se'n poden crear de propis, per exemple «redactor de notes de premsa».</p>
+        </article>
+        <article class="sx fxc" id="sx-def" style="--d:2">
+          <div class="sx-head"><h3>Default</h3><span class="sx-meta">343 paraules · 1 document</span></div>
+          <p class="sx-desc">L'estil estàndard: resposta completa i ordenada.</p>
+          <div class="sx-bar"><i style="width:70%"></i></div>
+          <div class="sx-body">
+            <p><b>Resultat global:</b> s'han venut 20.550 entrades de 27.500 places (74,7 %). […]</p>
+            <p><b>Missatges clau</b> · 5 punts<br><b>Limitacions de les dades</b> · 3 punts</p>
+            <p>Si vols, el puc convertir en una presentació o en un document compartible.</p>
+          </div>
+        </article>
+        <article class="sx fxc" id="sx-con" style="--d:4">
+          <div class="sx-head"><h3>Concise</h3><span class="sx-meta">241 paraules · 1 document</span></div>
+          <p class="sx-desc">Breu: primer el resultat, sense introducció ni narració.</p>
+          <div class="sx-bar"><i style="width:49%"></i></div>
+          <div class="sx-body">
+            <p><b>Titulars:</b></p>
+            <ul><li><b>20.550 entrades venudes de 27.500 places</b> […] 74,7 %.</li><li><b>Resultat a dues velocitats</b> […]</li><li><b>Millor esdeveniment:</b> la Final Copa Pàdel […]</li><li><b>El més feble:</b> el Clàssic Handbol […]</li></ul>
+            <p class="gap">[i dues línies sobre les dades]</p>
+          </div>
+        </article>
+        <article class="sx fxc" id="sx-exp" style="--d:6">
+          <div class="sx-head"><h3>Explanatory</h3><span class="sx-meta">374 paraules · 1 document</span></div>
+          <p class="sx-desc">Explica per què fa les coses com les fa.</p>
+          <div class="sx-bar"><i style="width:76%"></i></div>
+          <div class="sx-body">
+            <p class="gap">[7 xifres principals · 3 temes per decidir]</p>
+            <p class="ins">★ Insight ─────────────</p>
+            <p>Els ingressos per euro de publicitat no són rendibilitat: el fitxer no té els costos d'organització. A la reunió no s'haurien de presentar com a benefici.</p>
+            <p>Els seients buits valorats al preu mitjà són un màxim teòric. […]</p>
+          </div>
+        </article>
+        <article class="sx fxc" id="sx-lea" style="--d:8">
+          <div class="sx-head"><h3>Learning</h3><span class="sx-meta">489 paraules · 1 tasca per a vosaltres</span></div>
+          <p class="sx-desc">Pensat per aprendre: us deixa una part de la feina.</p>
+          <div class="sx-bar"><i style="width:100%"></i></div>
+          <div class="sx-body">
+            <p class="gap">[taula · 4 punts · Insight amb 3 notes]</p>
+            <p class="ins">● Learn by Doing</p>
+            <p>He deixat un <code>TODO(human)</code>. Escriu-hi el criteri que voldries fer servir: un llindar únic, un per tipus d'esdeveniment o un en funció de la mida de l'aforament.</p>
+            <p class="note">No decideix per vosaltres quan un esdeveniment és «fluix»: us ho pregunta.</p>
+          </div>
+        </article>
+        <article class="sx fxc" id="sx-pro" style="--d:10">
+          <div class="sx-head"><h3>Proactive</h3><span class="sx-meta">323 paraules · 1 document</span></div>
+          <p class="sx-desc">Actua de seguida, interromp poc i prefereix fer que planificar.</p>
+          <div class="sx-bar"><i style="width:66%"></i></div>
+          <div class="sx-body">
+            <p><b>Titulars per a dilluns (del 14/09 al 06/12)</b> […]</p>
+            <p><b>Potencial:</b> pujar 10 punts l'ocupació dels tres formats grans aportaria uns 80.000 € més.</p>
+            <p>Si el vols com a pàgina amb gràfics […] o com a diapositives per projectar a la reunió, t'ho preparo.</p>
+            <p class="note">Amb una petició clara, s'assembla molt a Default.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────── 7 · MÈTODE DE TREBALL (illa clara) ───────── -->
+    <div class="scrim fx fx-fade" data-at="bucle" style="left:-4000px;top:-4000px;width:26000px;height:20000px"></div>
+    <div id="island" style="left:400px;top:6900px;width:18000px;height:2200px">
+      <svg id="track" viewBox="0 0 18000 2200" style="--p:0">
+        <path class="rail" pathLength="1" d="M700 1470 C1700 1470 2010 1520 3010 1520 S4160 1420 5160 1420 S6310 1520 7310 1520 S8460 1420 9460 1420 S10610 1520 11610 1520 S12760 1420 13760 1420 S14910 1520 15910 1520 S17200 1470 17700 1470"/>
+        <path class="run" pathLength="1" d="M700 1470 C1700 1470 2010 1520 3010 1520 S4160 1420 5160 1420 S6310 1520 7310 1520 S8460 1420 9460 1420 S10610 1520 11610 1520 S12760 1420 13760 1420 S14910 1520 15910 1520 S17200 1470 17700 1470"/>
+      </svg>
+
+      <section class="station st-intro" id="w0" style="left:500px">
+        <div data-in="metode">
+          <p class="eyebrow fxc" style="--d:0">Mètode de treball</p>
+          <h1 class="h-mega" data-split style="--d:1;margin-top:18px;font-size:172px">Quatre pràctiques recomanades</h1>
+          <p class="lead fxc" style="--d:8;margin-top:36px">Basades en la guia de bones pràctiques de Claude Code, amb exemples de feina d'oficina.</p>
+        </div>
+      </section>
+
+      <section class="station" id="w1" style="left:2650px">
+        <span class="big-n">1</span>
+        <div class="st-txt" data-in="w1">
+          <p class="eyebrow fxc" style="--d:0">Context</p>
+          <h2 class="h-1" data-split style="--d:1">Escriviu el context al CLAUDE.md.</h2>
+          <p class="lead fxc" style="--d:8">Qui sou, com treballeu, on són les coses i què no s'ha de tocar. Es carrega a cada sessió.</p>
+          <div class="pills fxc" style="--d:11"><span><code>/init</code> en fa l'esborrany</span><span>El que s'ha de complir sempre, amb un hook</span></div>
+        </div>
+      </section>
+
+      <section class="station" id="w2" style="left:4800px">
+        <span class="big-n">2</span>
+        <div class="st-txt" data-in="w2">
+          <p class="eyebrow fxc" style="--d:0">Pla</p>
+          <h2 class="h-1" data-split style="--d:1">Per a feines complexes, primer el pla.</h2>
+          <p class="lead fxc" style="--d:8">El mode Plan llegeix els fitxers i us proposa un pla. No canvia res fins que l'aproveu.</p>
+          <div class="pills fxc" style="--d:11"><span>Si encara no sabeu ben bé què voleu: <code>SPEC.md</code></span></div>
+        </div>
+      </section>
+
+      <section class="station st-ex" id="w2b" style="left:6950px">
+        <div class="st-txt" data-in="spec">
+          <p class="eyebrow fxc" style="--d:0">Pla · feina gran</p>
+          <h2 class="h-2" data-split style="--d:1">SPEC.md: decidir què voleu abans de començar.</h2>
+          <ul class="st-list fxc" style="--d:7">
+            <li><b>Què és</b>Un document curt amb l'objectiu, el que entra, el que no i com sabreu que està ben fet.</li>
+            <li><b>Per què serveix</b>La feina comença amb el context net i una definició clara de «fet». Evita pilotar de més i perdre el focus.</li>
+            <li><b>Quan es crea</b>Mai sol: l'heu de demanar. El que sí es crea sol és el pla del mode Plan.</li>
+            <li><b>Com es fa</b>«Entrevista'm fins que tinguis clar què vull i escriu-ho a SPEC.md.» Després, en una sessió nova: «Fes la feina seguint SPEC.md.»</li>
+          </ul>
+        </div>
+        <div class="st-side" data-in="spec"><div class="doc fxc" style="--d:10">
+          <div class="doc-h"><svg class="ic"><use href="#i-file"/></svg>SPEC.md</div>
+          <pre><b># Informe de temporada 25/26 · Nescafé</b>
+<b>## Objectiu</b>
+Explicar a Nescafé què s'ha fet a les
+estacions FGC i com s'ha complert el
+pla d'activació 25/26.
+<b>## Inclou</b>
+- Execució per eix: branding, tasting
+  i sampling, punt de venda
+- Previst vs executat, KPI per KPI
+- Fotos i vídeo 360 de les jornades
+- Aprenentatges per a la 26/27
+<b>## No inclou</b>
+- Imports, marges ni dades internes
+<b>## Fet quan</b>
+- Cada xifra cita fitxer i full
+- 15 diapositives o menys
+- Revisat pel PM abans d'enviar</pre>
+        </div></div>
+      </section>
+
+      <section class="station st-cmp" id="w2c" style="left:9100px">
+        <div class="st-cmp-in" data-in="spec-vs">
+          <p class="eyebrow fxc" style="--d:0">Pla · AGENTS.md o SPEC.md</p>
+          <h2 class="h-2" data-split style="--d:1">Serveix per a tot el client? AGENTS.md. Només per a aquesta feina? SPEC.md.</h2>
+          <div class="cmp2">
+            <div class="cmp-col fxc" style="--d:7">
+              <p class="cmp-k"><b>AGENTS.md</b> o CLAUDE.md · com treballem sempre</p>
+              <div class="doc">
+                <div class="doc-h"><svg class="ic"><use href="#i-file"/></svg>Nescafé · FGC / AGENTS.md</div>
+                <pre><b># Nescafé · FGC</b>
+Patrocini a les estacions FGC.
+Públic: generalista i GenZ.
+<b>## On són les coses</b>
+- Pla d'activació: /Pla
+- Jornades i fotos: /Execució
+<b>## Com treballem</b>
+- Documents per al client, en castellà
+- Separa sempre previst i executat
+- «Impactes» no són persones úniques
+<b>## No facis mai</b>
+- Enviar res al client sense el PM</pre>
+              </div>
+              <p class="cmp-when">Es carrega sol a cada sessió. Serveix per a totes les feines d'aquest client.</p>
+            </div>
+            <div class="cmp-col fxc" style="--d:9">
+              <p class="cmp-k"><b>SPEC.md</b> · què volem en aquesta feina</p>
+              <div class="doc">
+                <div class="doc-h"><svg class="ic"><use href="#i-file"/></svg>Nescafé · FGC / SPEC.md</div>
+                <pre><b># Informe de temporada 25/26</b>
+<b>## Objectiu</b>
+Explicar què s'ha fet i com s'ha
+complert el pla d'activació 25/26.
+<b>## Inclou</b>
+- Previst vs executat, KPI per KPI
+- Fotos i vídeo 360
+- Aprenentatges per a la 26/27
+<b>## Fet quan</b>
+- Cada xifra cita fitxer i full
+- 15 diapositives o menys</pre>
+              </div>
+              <p class="cmp-when">L'escriviu per a una feina concreta. Quan s'acaba, s'arxiva.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="station" id="w3" style="left:11250px">
+        <span class="big-n">3</span>
+        <div class="st-txt" data-in="w3">
+          <p class="eyebrow fxc" style="--d:0">Verificació</p>
+          <h2 class="h-1" data-split style="--d:1">Doneu-li una manera de comprovar-ho.</h2>
+          <p class="lead fxc" style="--d:8">Sense comprovació, Claude para quan la feina sembla feta, i la revisió la feu vosaltres.</p>
+          <div class="pills fxc" style="--d:11"><span>Les dades d'origen</span><span>Una captura del navegador</span><span>Una llista del que ha de complir</span></div>
+        </div>
+      </section>
+
+      <section class="station st-ex" id="w3b" style="left:13400px">
+        <div class="st-txt" data-in="verify-ex">
+          <p class="eyebrow fxc" style="--d:0">Verificació · exemple</p>
+          <h2 class="h-2" data-split style="--d:1">Digueu-li com comprovar-ho i demaneu-ne la prova.</h2>
+          <div class="pv fxc" style="--d:7">
+            <div class="pv-bad"><em>Sense comprovació</em><p>«Fes el dossier amb les dades de l'Excel.»</p></div>
+            <div class="pv-good"><em>Amb comprovació</em><p>«Fes el dossier. Abans d'acabar, compara cada xifra amb entrades.xlsx, obre la versió web al navegador i fes-ne una captura. Ensenya'm la taula de comprovació.»</p></div>
+          </div>
+        </div>
+        <div class="st-side" data-in="verify-ex"><div class="doc check fxc" style="--d:10">
+          <div class="doc-h"><svg class="ic"><use href="#i-check"/></svg>Comprovació que torna Claude</div>
+          <ul>
+            <li>Ocupació: 98 %<span>entrades.xlsx</span></li>
+            <li>Ingressos: 148.960 €<span>3.920 × 38 €</span></li>
+            <li class="bad">Retorn de la publicitat: deia 22,8 €<span>corregit a 24,8 €</span></li>
+            <li>Colors i logo de la guia de marca<span>guia-marca.pdf</span></li>
+            <li>Versió web revisada<span>captura adjunta</span></li>
+          </ul>
+          <p>Altres maneres de comprovar: una segona sessió que ho revisi sense haver-ho fet, o un hook que ho comprovi quan acaba.</p>
+        </div></div>
+      </section>
+
+      <section class="station" id="w4" style="left:15550px">
+        <span class="big-n">4</span>
+        <div class="st-txt" data-in="w4">
+          <p class="eyebrow fxc" style="--d:0">Correccions</p>
+          <h2 class="h-1" data-split style="--d:1">Corregiu aviat i netegeu el context.</h2>
+          <p class="lead fxc" style="--d:8"><kbd>Esc</kbd> quan es desvia. Després de dues correccions fallides, <code>/clear</code> i un prompt millor.</p>
+          <div class="pills fxc" style="--d:11"><span><code>/clear</code> buida conversa i context, no els fitxers</span><span><code>/clear</code> entre tasques diferents</span><span>Rewind per tornar a un missatge</span></div>
+        </div>
+      </section>
+    </div>
+
+  </div></div>
+  <!-- ══════════════════════════ FI DEL MÓN ══════════════════════════ -->
+
+  <div id="vignette"></div>
+
+  <!-- llegendes en espai de pantalla -->
+  <div id="overlay">
+    <div class="cap bc" data-at="eco">
+      <h3 class="cap-title fxc" style="--d:10">Els mateixos models a totes les apps.</h3>
+      <p class="body fxc" style="--d:13">Models actuals: Fable 5.2, Opus 5.5, Sonnet 5.5 i Haiku 5.5.</p>
+    </div>
+    <div class="cap l" data-at="eco-chat" style="width:600px">
+      <p class="eyebrow fxc" style="--d:0">Chat + Cowork</p>
+      <h3 class="cap-title fxc" style="--d:2">Conversar i delegar.</h3>
+      <p class="body fxc" style="--d:5">Una sola conversa: Claude respon, redacta i analitza, i quan cal fa tasques llargues amb els vostres fitxers i connectors (això és <b>Cowork</b>).</p>
+      <p class="body fxc" style="--d:8">Als plans de pagament ja no es tria entre Chat i Cowork.</p>
+    </div>
+    <div class="cap r" data-at="eco-code" style="width:600px">
+      <p class="eyebrow fxc" style="--d:0">Code</p>
+      <h3 class="cap-title fxc" style="--d:2">Treballar amb fitxers.</h3>
+      <p class="body fxc" style="--d:5">Un agent que treballa dins una carpeta vostra: llegeix, crea i edita documents, fa càlculs i comprova el resultat.</p>
+      <p class="body fxc" style="--d:8">El mateix agent a l'escriptori, al web i al mòbil. Els perfils tècnics també el fan servir al terminal.</p>
+    </div>
+    <div class="cap tc" data-at="eco-base" style="width:1700px">
+      <h3 class="cap-title fxc" style="--d:4">Les mateixes peces a totes les apps.</h3>
+    </div>
+
+    <div class="cap l" data-at="app" style="width:460px">
+      <p class="eyebrow fxc" style="--d:0">La interfície</p>
+      <h3 class="cap-title big fxc" style="--d:2">Claude Code</h3>
+      <p class="body fxc" style="--d:6">La pestanya Code de l'app d'escriptori de Claude, per a macOS, Windows i Linux (beta).</p>
+    </div>
+
+    <div class="cap r" data-at="app-side" style="width:720px">
+      <p class="eyebrow fxc" style="--d:0">Barra lateral</p>
+      <h3 class="cap-title fxc" style="--d:2">Cada tasca és una sessió.</h3>
+      <p class="body fxc" style="--d:5">Cada sessió té el seu context, la seva carpeta i el seu estat.</p>
+      <div class="legend fxc" style="--d:8"><span><i class="st run"></i>treballant</span><span><i class="st ask"></i>espera resposta</span><span><i class="st ok"></i>acabada</span></div>
+      <div class="keys fxc" style="--d:10"><span><kbd>⌘</kbd><kbd>N</kbd> sessió nova</span><span><kbd>Ctrl</kbd><kbd>Tab</kbd> canviar de sessió</span></div>
+    </div>
+
+    <div class="cap r" data-at="app-sections" style="width:760px">
+      <p class="eyebrow fxc" style="--d:0">Menú + de la barra lateral</p>
+      <h3 class="cap-title fxc" style="--d:2">Sessió, secció i entorn.</h3>
+      <ul class="defs fxc" style="--d:5">
+        <li><b>Nueva sesión</b>Una conversa nova que comença de zero, amb el seu context.</li>
+        <li><b>Nueva sección</b>Una carpeta de la barra lateral per endreçar sessions, per exemple «Patrocinis». Només organitza: no comparteix context.</li>
+        <li><b>Nuevo entorno</b>Desa on treballa Claude (aquest ordinador, el núvol o un altre ordinador) i amb quines carpetes.</li>
+      </ul>
+      <p class="body dim fxc" style="--d:9">Una tasca, una sessió. Les seccions, per projectes o clients.</p>
+    </div>
+
+    <div class="cap r" data-at="app-fork" style="width:500px">
+      <p class="eyebrow fxc" style="--d:0">Bifurcar · Fork</p>
+      <h3 class="cap-title fxc" style="--d:2;font-size:64px">Una còpia de la conversa per provar un altre camí.</h3>
+      <p class="body fxc" style="--d:5;font-size:27px">Al menú ··· de la sessió. Surt una sessió nova amb tota la conversa fins aquí, i l'original queda igual.</p>
+      <ul class="fxc" style="--d:8">
+        <li><b>Per a:</b> fer una versió curta del dossier sense perdre la llarga.</li>
+        <li><b>Compte:</b> les dues treballen amb els mateixos fitxers. Demaneu noms diferents.</li>
+      </ul>
+    </div>
+
+    <div class="cap tr" data-at="app-composer" style="width:800px;top:130px">
+      <p class="eyebrow fxc" style="--d:0">Caixa de missatge</p>
+      <h3 class="cap-title fxc" style="--d:2">Podeu corregir Claude mentre treballa.</h3>
+      <p class="body fxc" style="--d:5">Llegeix el missatge nou quan acaba l'acció en curs.</p>
+      <div class="keys fxc" style="--d:8"><span><kbd>↵</kbd> envia</span><span><kbd>Esc</kbd> atura</span><span><kbd>@</kbd> fitxers</span><span><kbd>+</kbd> adjunts, ordres i skills</span><span><kbd>⌘</kbd><kbd>;</kbd> xat lateral</span></div>
+    </div>
+
+    <div class="cap l" data-at="app-btw" style="width:450px">
+      <p class="eyebrow fxc" style="--d:0">Xat lateral · /btw</p>
+      <h3 class="cap-title fxc" style="--d:2;font-size:62px">Una pregunta sense desviar la feina.</h3>
+      <p class="body fxc" style="--d:5;font-size:27px">Llegeix la conversa fins aquí, però el que hi parleu no entra a la sessió.</p>
+      <ul class="fxc" style="--d:8">
+        <li><b>Per a:</b> «què vol dir aquesta xifra?», «d'on l'has tret?»</li>
+        <li><b>No fa feina:</b> només respon. Per a feina nova, una sessió o un subagent.</li>
+      </ul>
+      <div class="keys fxc" style="--d:10"><span><kbd>⌘</kbd><kbd>;</kbd> o <code>/btw</code></span></div>
+    </div>
+
+    <div class="cap tl" data-at="app-controls" style="width:1100px;top:130px">
+      <p class="eyebrow fxc" style="--d:0">Sota la caixa de missatge</p>
+      <h3 class="cap-title fxc" style="--d:2">Aquí trieu on treballa, amb quins permisos i amb quin model.</h3>
+      <ul class="cols fxc" style="--d:6">
+        <li><b>Entorn</b> Local, Cloud o SSH</li>
+        <li><b>Mode de permisos</b> <kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></li>
+        <li><b>Carpeta</b> on treballa Claude</li>
+        <li><b>Model</b> amb l'esforç a dins <kbd>⌘</kbd><kbd>⇧</kbd><kbd>I</kbd></li>
+      </ul>
+    </div>
+
+    <div class="cap tl" data-at="mode-manual" style="width:700px;top:120px">
+      <p class="eyebrow fxc" style="--d:0">Mode de permisos</p>
+      <h3 class="cap-title huge fxc" style="--d:1">Manual</h3>
+      <p class="body fxc" style="--d:4">Demana permís abans d'editar fitxers o executar ordres.</p>
+    </div>
+    <div class="cap tl" data-at="mode-edits" style="width:700px;top:120px">
+      <p class="eyebrow fxc" style="--d:0">Mode de permisos</p>
+      <h3 class="cap-title huge fxc" style="--d:1">Accept edits</h3>
+      <p class="body fxc" style="--d:4">Crea i edita fitxers sense demanar permís. Per a la resta d'accions, pregunta.</p>
+    </div>
+    <div class="cap tl" data-at="mode-plan" style="width:700px;top:120px">
+      <p class="eyebrow fxc" style="--d:0">Mode de permisos</p>
+      <h3 class="cap-title huge fxc" style="--d:1">Plan</h3>
+      <p class="body fxc" style="--d:4">Llegeix els fitxers i proposa un pla. No modifica res fins que l'aproveu.</p>
+    </div>
+    <div class="cap tl" data-at="mode-auto" style="width:700px;top:120px">
+      <p class="eyebrow fxc" style="--d:0">Mode de permisos</p>
+      <h3 class="cap-title huge fxc" style="--d:1">Auto</h3>
+      <p class="body fxc" style="--d:4">Un classificador bloqueja les accions de risc. Demana menys permisos, però no garanteix la seguretat.</p>
+    </div>
+
+    <div class="cap l" data-at="app-tasks" style="width:580px">
+      <p class="eyebrow fxc" style="--d:0">La conversa</p>
+      <h3 class="cap-title fxc" style="--d:2">Cada acció queda a la vista.</h3>
+      <p class="body fxc" style="--d:5">Fitxers llegits, documents creats i càlculs fets. La llista de tasques s'actualitza sota l'últim missatge.</p>
+      <div class="keys fxc" style="--d:7"><span><kbd>Ctrl</kbd><kbd>O</kbd> més o menys detall</span></div>
+    </div>
+
+    <div class="cap l" data-at="pane-changes" style="width:620px">
+      <p class="eyebrow fxc" style="--d:0">Panells</p>
+      <h3 class="cap-title big fxc" style="--d:1">Changes</h3>
+      <p class="body fxc" style="--d:4">Què ha canviat a cada fitxer, en vermell i verd. Podeu comentar una línia i Claude ho corregeix.</p>
+      <div class="keys fxc" style="--d:6"><span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>D</kbd></span></div>
+    </div>
+    <div class="cap l" data-at="pane-browser" style="width:620px">
+      <p class="eyebrow fxc" style="--d:0">Panells</p>
+      <h3 class="cap-title big fxc" style="--d:1">Browser</h3>
+      <p class="body fxc" style="--d:4">Claude obre una web, un HTML o un PDF, hi fa clic i en fa captures per comprovar el resultat.</p>
+      <div class="keys fxc" style="--d:6"><span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>B</kbd></span></div>
+    </div>
+    <div class="cap l" data-at="pane-plan" style="width:620px">
+      <p class="eyebrow fxc" style="--d:0">Panells</p>
+      <h3 class="cap-title big fxc" style="--d:1">Plan</h3>
+      <p class="body fxc" style="--d:4">El pla en format document, per revisar-lo i aprovar-lo.</p>
+      <p class="body dim fxc" style="--d:7">Altres panells: Files, Side chat i Background tasks (subagents i workflows). Es poden arrossegar, minimitzar o treure a una finestra.</p>
+    </div>
+
+    <div class="cap tr" data-at="app-env" style="width:760px;top:96px">
+      <p class="eyebrow fxc" style="--d:0">Entorn</p>
+      <h3 class="cap-title fxc" style="--d:2">On treballa Claude.</h3>
+      <ul class="defs fxc" style="--d:5">
+        <li><b>Local</b>Al vostre ordinador, amb les vostres carpetes.</li>
+        <li><b>Cloud</b>En un ordinador d'Anthropic. Continua amb el portàtil tancat.</li>
+        <li><b>SSH</b>En un altre ordinador o servidor (perfil tècnic).</li>
+        <li><b>New environment</b>Desa una combinació d'entorn i carpetes per reutilitzar-la.</li>
+      </ul>
+    </div>
+
+    <div class="cap tr" data-at="app-remote" style="width:470px;right:70px;top:92px">
+      <p class="eyebrow fxc" style="--d:0">Accés remot</p>
+      <h3 class="cap-title fxc" style="--d:2;font-size:62px">Remote Control</h3>
+      <p class="body fxc" style="--d:5;font-size:27px">Seguiu una sessió local des del mòbil o el web; s'activa a la targeta Environment. Les sessions <b>Cloud</b> continuen encara que tanqueu l'app.</p>
+    </div>
+
+    <div class="cap tc" data-at="bucle" style="top:150px;width:1700px">
+      <h3 class="cap-title big fxc" style="--d:4">Resum del mètode</h3>
+      <p class="body fxc" style="--d:7;font-size:36px">Context · Pla (i SPEC.md) · Verificació · Correccions</p>
+    </div>
+
+    <div class="cap l" data-at="directe" style="width:460px">
+      <p class="eyebrow fxc" style="--d:0">Demostració</p>
+      <h3 class="cap-title fxc" style="--d:2">Una tasca real, pas a pas.</h3>
+      <p class="body fxc" style="--d:5">Sortim de la presentació i la fem a Claude Code.</p>
+    </div>
+    <div class="cap r" data-at="avui" style="width:640px;right:96px">
+      <p class="eyebrow fxc" style="--d:0">Per començar</p>
+      <ol class="steps">
+        <li class="fxc" style="--d:2"><b>1</b>Obriu <em>Code</em> i trieu una carpeta.</li>
+        <li class="fxc" style="--d:5"><b>2</b>Escriviu <code>/init</code> perquè escrigui el <code>CLAUDE.md</code>.</li>
+        <li class="fxc" style="--d:8"><b>3</b>Feu la primera tasca en mode <em>Plan</em>.</li>
+      </ol>
+    </div>
+
+    <div class="cap cc" data-at="fi">
+      <h3 class="cap-title big fxc" style="--d:4">Gràcies</h3>
+      <p class="lead fxc" style="--d:8">Torn de preguntes.</p>
+      <p class="body fxc" style="--d:11;margin-top:18px">Documentació: <b>code.claude.com/docs</b></p>
+    </div>
+  </div>
+
+  <div id="grain"></div>
+
+  <div id="hud">
+    <div id="hud-ch"></div>
+    <div id="hud-count"></div>
+    <div id="hud-bar"></div>
+    <div id="hint"><kbd>→</kbd> per avançar <span style="opacity:.5">·</span> <kbd>F</kbd> pantalla completa</div>
+    <div id="notes"></div>
+    <div id="help">
+      <span>→ / Espai</span><span>Parada següent</span>
+      <span>←</span><span>Parada anterior</span>
+      <span>↓ / ↑</span><span>Capítol següent / anterior</span>
+      <span>O</span><span>Mapa general</span>
+      <span>N</span><span>Notes del presentador</span>
+      <span>F</span><span>Pantalla completa</span>
+      <span>H</span><span>Amaga la barra</span>
+    </div>
+  </div>
+</div>
+
+<script src="js/stops.js?v=10"></script>
+<script src="js/bg.js?v=10"></script>
+<script src="js/engine.js?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+/* ==========================================================================
+   Formació Claude — base: escenari 16:9, tipografia, revelats, HUD
+   ========================================================================== */
+
+@font-face {
+  font-family: "Inter Variable";
+  /* WOFF2 amb només els blocs de caràcters útils (228 KB en lloc de 880 KB). unicode-range evita
+     descarregar-la quan cap text la necessita (al Mac es pinta amb la font del sistema). */
+  src: url("../assets/fonts/InterVariable.woff2") format("woff2"),
+       url("../assets/fonts/InterVariable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000, U+0020-007E, U+00A0-024F, U+0259, U+02B0-032C, U+0337-0338, U+0342-036F, U+1E00-1EFF,
+    U+2000-205F, U+2070-20C0, U+2100-2109, U+2113-2132, U+213B, U+214D-2199, U+21A9-21BB, U+21D0-21D4, U+21DE-21EA,
+    U+2202-2206, U+220F-221E, U+222B, U+2236, U+2248, U+2260-2265, U+2295-2298, U+2303-2305, U+2318, U+2325-232B,
+    U+2380-238B, U+23CE-23CF, U+2460-2468, U+24B6-24CF, U+24EA, U+25A0-25CF, U+25E6, U+25EF, U+2600-2606, U+263C,
+    U+2661-266B, U+26A0, U+2713-2717, U+2756, U+2764, U+2780-2788, U+2E18, U+FEFF;
+}
+
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Variable", "Helvetica Neue", Arial, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --ink: #f5f5f7;
+  --ink2: #a1a1a6;
+  --ink3: #6e6e73;
+  --tile: #161617;
+  --tile2: #1d1d1f;
+  --hair: rgba(255, 255, 255, 0.1);
+
+  --coral: #d97757;
+  --coral2: #f0a27c;
+  --amber: #f6cd9b;
+  --deep: #b5533a;
+  --grad: linear-gradient(100deg, #ffdcb6 0%, #f5ae84 30%, #e08561 58%, #c9593c 100%);
+
+  --paper: #f0eee6;
+  --paper2: #faf9f5;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+
+  --arrive: 0ms;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";
+}
+
+body.idle { cursor: none; }
+
+/* ---------- Escenari ---------- */
+
+#stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 50% 50%;
+  overflow: hidden;
+  overflow: clip;            /* sense scroll programàtic possible */
+  background: #000;
+  opacity: 1;
+  transition: opacity 0.9s ease;
+}
+body.loading #stage { opacity: 0; }
+
+#bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  transition: opacity 1.4s var(--ease-io);
+}
+#world[data-dim="1"] { opacity: 0.16; }
+#world[data-dim="2"] { opacity: 0.5; }
+
+.space { position: absolute; }
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#grain {
+  position: absolute;
+  inset: -120px;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 0.9s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-38px, 22px); }
+  40% { transform: translate(26px, -44px); }
+  60% { transform: translate(-54px, -18px); }
+  80% { transform: translate(44px, 36px); }
+  100% { transform: translate(0, 0); }
+}
+
+#vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%);
+  transition: opacity 1s ease;
+}
+#stage[data-theme="light"] #vignette { opacity: 0; }
+#stage[data-theme="light"] #grain { opacity: 0.045; }
+
+/* ---------- Tipografia ---------- */
+
+.h-mega, .h-1, .h-2, .h-3 {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+  text-wrap: balance; /* línies equilibrades: cap paraula sola a la línia final */
+}
+.h-mega { font-size: 208px; line-height: 0.98; letter-spacing: -0.045em; }
+.h-1 { font-size: 132px; line-height: 1.02; letter-spacing: -0.04em; }
+.h-2 { font-size: 92px; line-height: 1.05; letter-spacing: -0.035em; font-weight: 650; }
+.h-3 { font-size: 58px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 650; }
+
+.lead {
+  margin: 0;
+  text-wrap: pretty;
+  font-size: 40px;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  font-weight: 500;
+  color: var(--ink2);
+}
+.body {
+  margin: 0;
+  text-wrap: pretty;
+  font-size: 30px;
+  line-height: 1.38;
+  letter-spacing: -0.006em;
+  font-weight: 450;
+  color: var(--ink2);
+}
+.eyebrow {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: 0.005em;
+  color: var(--coral2);
+}
+.meta {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--ink3);
+  font-weight: 500;
+}
+.dim { color: var(--ink3); }
+.hi { color: var(--ink); }
+
+em.grad, .grad {
+  font-style: normal;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding: 0.06em 0.04em 0.12em 0;
+  margin: -0.06em -0.04em -0.12em 0;
+}
+
+code, .mono { font-family: var(--mono); font-size: 0.9em; letter-spacing: -0.01em; }
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.1em;
+  height: 1.9em;
+  padding: 0 0.6em;
+  border-radius: 0.5em;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  font-family: var(--font);
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  vertical-align: 0.08em;
+}
+
+/* ---------- Revelats ---------- */
+/* Estats amagats amb translate 2D: el 3D obligava el navegador a mantenir ~140 capes GPU
+   per a elements invisibles. La transició és idèntica i es continua composant en moviment. */
+
+.fx, .fxc {
+  opacity: 0;
+  transform: translate(0, 34px);
+  filter: blur(12px);
+  transition: opacity 0.32s ease, transform 0.32s ease, filter 0.32s ease;
+}
+.fx.on, .on .fxc {
+  --t: calc(var(--arrive) + var(--d, 0) * 85ms);
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 1s var(--ease) var(--t),
+    transform 1.25s var(--ease) var(--t),
+    filter 1s var(--ease) var(--t);
+}
+.fx-fade { transform: none; filter: none; }
+.fx-scale { transform: scale(0.94); }
+.fx-x { transform: translate(-56px, 0); }
+.fx-xr { transform: translate(56px, 0); }
+.fx-soft { filter: none; }
+
+/* paraules */
+[data-split] .w { display: inline-block; white-space: nowrap; }
+[data-split] .wi {
+  display: inline-block;
+  opacity: 0;
+  transform: translate(0, 0.36em);
+  filter: blur(10px);
+  transition: opacity 0.28s ease, transform 0.28s ease, filter 0.28s ease;
+}
+.on[data-split] .wi, .on [data-split] .wi {
+  --t: calc(var(--arrive) + var(--d, 0) * 85ms + var(--i, 0) * 58ms);
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 0.95s var(--ease) var(--t),
+    transform 1.2s var(--ease) var(--t),
+    filter 0.95s var(--ease) var(--t);
+}
+
+/* escena: capa que ocupa tot l'espai */
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 150px;
+}
+.scene.center { align-items: center; text-align: center; }
+
+/* ---------- Llegendes en espai de pantalla ---------- */
+
+.cap {
+  position: absolute;
+  width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.cap.l { left: 120px; top: 50%; translate: 0 -50%; }
+.cap.r { right: 120px; top: 50%; translate: 0 -50%; }
+.cap.tl { left: 120px; top: 110px; }
+.cap.tr { right: 120px; top: 110px; }
+.cap.bl { left: 120px; bottom: 130px; }
+.cap.br { right: 120px; bottom: 130px; }
+.cap.tc { left: 50%; top: 96px; translate: -50% 0; width: 1400px; align-items: center; text-align: center; }
+.cap.bc { left: 50%; bottom: 120px; translate: -50% 0; width: 1400px; align-items: center; text-align: center; }
+.cap.cc { left: 50%; top: 50%; translate: -50% -50%; width: 1500px; align-items: center; text-align: center; }
+
+.cap .cap-title {
+  margin: 0;
+  text-wrap: balance;
+  font-size: 76px;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  color: var(--ink);
+}
+.cap .cap-title.big { font-size: 112px; letter-spacing: -0.042em; }
+.cap .cap-title.huge { font-size: 150px; letter-spacing: -0.045em; line-height: 1; }
+.cap .body { font-size: 31px; }
+.cap .body b, .cap .body strong { color: var(--ink); font-weight: 600; }
+.cap ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cap li {
+  font-size: 28px;
+  line-height: 1.3;
+  color: var(--ink2);
+  font-weight: 500;
+  padding-left: 30px;
+  position: relative;
+}
+.cap li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.52em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+.cap li b { color: var(--ink); font-weight: 600; }
+.cap .keys { display: flex; gap: 14px; flex-wrap: wrap; font-size: 24px; color: var(--ink2); align-items: center; font-weight: 500; }
+.cap .keys span { display: inline-flex; gap: 10px; align-items: center; margin-right: 12px; }
+
+/* ---------- HUD ---------- */
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+#stage.nohud #hud { opacity: 0; }
+
+#hud-ch {
+  position: absolute;
+  left: 56px;
+  top: 44px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 247, 0.42);
+  transition: color 0.8s ease, opacity 0.6s ease;
+}
+/* A la vista general (O i parada final) l'etiqueta del capítol trepitjaria «01 Introducció» del mapa */
+#stage.overview #hud-ch, #stage:has(#world[data-dim="1"]) #hud-ch { opacity: 0; }
+#hud-ch b { color: rgba(245, 245, 247, 0.78); font-weight: 600; margin-right: 12px; transition: color 0.8s ease; }
+
+#hud-count {
+  position: absolute;
+  right: 56px;
+  top: 44px;
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(245, 245, 247, 0.36);
+  transition: color 0.8s ease;
+}
+
+#hud-bar {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  bottom: 38px;
+  height: 3px;
+  display: flex;
+  gap: 8px;
+}
+#hud-bar .seg {
+  position: relative;
+  height: 100%;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.13);
+  overflow: hidden;
+  transition: background 0.8s ease;
+}
+#hud-bar .seg i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: rgba(245, 245, 247, 0.8);
+  border-radius: 2px;
+  transition: width 0.9s var(--ease), background 0.8s ease;
+}
+#hud-bar .seg.cur i { background: var(--coral2); }
+
+#stage[data-theme="light"] #hud-ch { color: rgba(29, 29, 31, 0.45); }
+#stage[data-theme="light"] #hud-ch b { color: rgba(29, 29, 31, 0.8); }
+#stage[data-theme="light"] #hud-count { color: rgba(29, 29, 31, 0.4); }
+#stage[data-theme="light"] #hud-bar .seg { background: rgba(29, 29, 31, 0.13); }
+#stage[data-theme="light"] #hud-bar .seg i { background: rgba(29, 29, 31, 0.75); }
+#stage[data-theme="light"] #hud-bar .seg.cur i { background: #c15f3c; }
+
+#hint {
+  position: absolute;
+  left: 50%;
+  bottom: 86px;
+  translate: -50% 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 500;
+  color: rgba(245, 245, 247, 0.5);
+  opacity: 0;
+  transition: opacity 1.2s ease 2.2s;
+}
+#stage[data-stop="hola"] #hint { opacity: 1; }
+
+#notes {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  bottom: 64px;
+  padding: 22px 28px;
+  border-radius: 18px;
+  background: rgba(22, 22, 23, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 24px;
+  line-height: 1.4;
+  color: #e8e8ed;
+  font-weight: 450;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+#stage.notes #notes { opacity: 1; transform: none; }
+#notes b { color: var(--coral2); font-weight: 600; margin-right: 10px; }
+
+/* ajuda */
+#help {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  padding: 44px 56px;
+  border-radius: 28px;
+  background: rgba(22, 22, 23, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 16px 36px;
+  font-size: 26px;
+  color: var(--ink2);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+#stage.help #help { opacity: 1; }
+#help span:nth-child(odd) { text-align: right; color: var(--ink); }
+
+/* sense deriva animada: una animació de transform aquí fixa l'escala de raster i deixa el text borrós després d'un zoom */
+#drift { position: absolute; inset: 0; }
+
+/* ---------- titulars en plata: degradat vertical subtil, com als títols d'escenari ---------- */
+#overlay .cap-title.big, #overlay .cap-title.huge,
+#sp-intro .h-mega .wi, #sp-intro .h-1 .wi.hi-w, .d-head h2 .wi {
+  background: linear-gradient(180deg, #ffffff 0%, #fdfdfd 56%, #b4b6bd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#sp-intro .h-mega .wi, .d-head h2 .wi { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+
+/* ---------- rendiment: dins del món, els revelats no desenfoquen (només opacitat i desplaçament) ---------- */
+#world .fx, #world .fxc { filter: none; }
+
+/* durant el vol, el món es mou com a textura (sense re-raster per fotograma); en aturar-se es torna a pintar nítid */
+#stage.cruise #world { will-change: transform; }
+
+/* ---------- mode mapa (O): tot el món a la vista, sense llegendes ---------- */
+#overlay { transition: opacity 0.45s ease; }
+#stage.overview #overlay { opacity: 0; }
+#stage.overview #world { opacity: 1; }
+#stage.overview #world .fx:not(.scrim), #stage.overview #world .fxc,
+#stage.overview #world [data-split] .wi, #stage.overview #world .big-n {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: opacity 0.9s ease 0.5s, transform 0.9s ease 0.5s;
+}
+#stage.overview #world .scrim { opacity: 0; }
+#stage.overview #sp-intro .scene ~ .scene { visibility: hidden; }
+#stage.overview #world .eco-chips, #stage.overview #world .zone-labels, #stage.overview #world #phone { opacity: 0; }
